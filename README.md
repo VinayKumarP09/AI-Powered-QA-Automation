@@ -114,12 +114,22 @@ python -m pytest ai-testing/ -v --html=reports/ai-test-report.html --self-contai
 
 ## Test Results
 
-The latest successful GitHub Actions run completed with:
+The project contains six automated AI/LLM tests covering Gemini response generation, response validation, answer relevancy, and answer quality.
 
-- **5 tests passed**
+**Latest local execution:**
+- 6 passed
 - 0 failed
-- 6 warnings
-- Execution time: 12.09 seconds
+- Execution time: 27.81 seconds
+
+**Latest GitHub Actions execution:**
+- 5 passed
+- 1 skipped
+- 0 failed
+- Execution time: 35.68 seconds
+
+The answer quality evaluation was skipped because the Gemini API returned HTTP 503 (temporary service unavailability). The test is automatically handled through exception handling and is not reported as a passed evaluation.
+
+HTML test reports are generated and uploaded as GitHub Actions artifacts.
 
 ## CI/CD
 

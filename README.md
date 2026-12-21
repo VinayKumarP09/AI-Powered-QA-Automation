@@ -1,4 +1,28 @@
 
+
+## Project Architecture
+
+```mermaid
+flowchart TD
+    A[GitHub Repository] --> B[GitHub Actions CI/CD]
+
+    B --> C[Playwright UI Automation]
+    B --> D[Python Pytest AI Testing]
+
+    C --> E[Practice Software Testing Website]
+
+    D --> F[Gemini API]
+    F --> G[LLM Response]
+    G --> H[DeepEval Evaluation]
+
+    H --> I[Answer Relevancy]
+    H --> J[Answer Quality]
+
+    C --> K[Test Reports]
+    H --> K
+    K --> L[HTML Reports and CI Artifacts]
+```
+
 ## Project Structure
 
 ```text

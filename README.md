@@ -1,44 +1,3 @@
-# AI-Powered QA Automation
-
-[![QA Automation Pipeline](https://github.com/VinayKumarP09/AI-Powered-QA-Automation/actions/workflows/qa-automation.yml/badge.svg)](https://github.com/VinayKumarP09/AI-Powered-QA-Automation/actions/workflows/qa-automation.yml)
-
-An end-to-end QA automation portfolio project combining **Playwright UI testing, API testing, and AI/LLM response evaluation** using Gemini and DeepEval.
-
-## Project Overview
-
-This project demonstrates traditional test automation alongside AI-powered testing techniques.
-
-### 1. UI Automation
-- Playwright with TypeScript
-- Page Object Model (POM)
-- Login and registration validation
-- Product search and cart validation
-- HTML test reports
-
-### 2. AI and LLM Testing
-- Google Gemini API integration
-- Python and Pytest
-- DeepEval evaluation framework
-- Answer relevancy evaluation
-- Answer quality evaluation
-- Response content and minimum-detail validation
-
-### 3. CI/CD Integration
-- GitHub Actions workflow
-- Automated Python test execution
-- HTML test report generation
-- Report upload as a GitHub Actions artifact
-
-## Technology Stack
-
-| Area | Tools |
-|---|---|
-| UI Automation | Playwright, TypeScript |
-| AI/LLM Testing | Python, Gemini API, DeepEval |
-| Test Framework | Pytest |
-| Reporting | Playwright HTML Reporter, pytest-html |
-| CI/CD | GitHub Actions |
-| Version Control | Git, GitHub |
 
 ## Project Structure
 
@@ -46,10 +5,12 @@ This project demonstrates traditional test automation alongside AI-powered testi
 AI-Powered-QA-Automation/
 │
 ├── ai-testing/
+│   ├── __init__.py
 │   ├── gemini_client.py
 │   ├── deepeval_client.py
 │   ├── test_llm.py
-│   └── test_deepeval.py
+│   ├── test_deepeval.py
+│   └── test_gemini_client_unit.py
 │
 ├── pages/
 │   ├── LoginPage.ts
@@ -63,7 +24,6 @@ AI-Powered-QA-Automation/
 │   ├── register.spec.ts
 │   └── products.spec.ts
 │
-├── reports/
 ├── .github/
 │   └── workflows/
 │       └── qa-automation.yml
@@ -122,12 +82,12 @@ The project contains six automated AI/LLM tests covering Gemini response generat
 - Execution time: 27.81 seconds
 
 **Latest GitHub Actions execution:**
-- 5 passed
-- 1 skipped
+- 4 passed
+- 2 skipped
 - 0 failed
-- Execution time: 35.68 seconds
+- Execution time: 12.81 seconds
 
-The answer quality evaluation was skipped because the Gemini API returned HTTP 503 (temporary service unavailability). The test is automatically handled through exception handling and is not reported as a passed evaluation.
+Some LLM evaluations may be skipped when the Gemini API returns HTTP 503 due to temporary service unavailability.
 
 HTML test reports are generated and uploaded as GitHub Actions artifacts.
 

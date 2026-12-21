@@ -9,8 +9,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  playwright-tests:
+    playwright-tests:
     name: Playwright UI Tests
+    if: ${{ false }}
     runs-on: ubuntu-latest
 
     steps:

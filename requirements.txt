@@ -1,0 +1,6 @@
+google-genai
+python-dotenv
+deepeval
+pytest
+pytest-html
+pytest-rerunfailures

@@ -67,8 +67,8 @@ jobs:
         run: |
           mkdir -p reports
           python -m pytest ai-testing/ -v \
-          --reruns 4 \
-          --reruns-delay 10 \
+          --reruns 1 \
+          --reruns-delay 5 \
           --html=reports/ai-test-report.html \
           --self-contained-html
 

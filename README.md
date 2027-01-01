@@ -37,7 +37,7 @@ AI-Powered-QA-Automation/
 │   └── test_gemini_client_unit.py
 │
 ├── pages/
-│   ├── LoginPage.ts
+│   ├── LoginPage.ts    
 │   ├── RegisterPage.ts
 │   ├── ProductsPage.ts
 │   └── CartPage.ts

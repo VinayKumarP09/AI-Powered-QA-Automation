@@ -43,6 +43,34 @@ jobs:
             test-results/
           if-no-files-found: ignore
 
+  api-tests:
+    name: API Automation Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run API tests
+        run: npx playwright test tests/api.spec.ts
+
+      - name: Upload API test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-report
+          path: playwright-report/
+          if-no-files-found: ignore
+
   ai-llm-tests:
     name: AI and LLM Tests
     runs-on: ubuntu-latest
@@ -67,10 +95,10 @@ jobs:
         run: |
           mkdir -p reports
           python -m pytest ai-testing/ -v \
-          --reruns 1 \
-          --reruns-delay 5 \
-          --html=reports/ai-test-report.html \
-          --self-contained-html
+            --reruns 1 \
+            --reruns-delay 5 \
+            --html=reports/ai-test-report.html \
+            --self-contained-html
 
       - name: Upload AI test report
         if: always()
